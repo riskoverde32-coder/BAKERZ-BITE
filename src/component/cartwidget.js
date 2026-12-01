@@ -1,4 +1,6 @@
 
+import { useState } from "react";
+import Checkout from "./checkout";
 import {
   ShoppingCart,
   Plus,
@@ -15,12 +17,22 @@ function CartWidget({
   setCartOpen,
   updateCartQuantity,
   removeFromCart,
+  clearCart,
 }) {
+  const [checkingOut, setCheckingOut] = useState(false);
+  const showCheckout = checkingOut && cartItems.length > 0;
+
+  function closeCart() {
+    setCartOpen(false);
+    setCheckingOut(false);
+  }
+
   return (
     <>
+      {!cartOpen && (
       <button
         className="floating-cart-button"
-        onClick={() => setCartOpen(!cartOpen)}
+        onClick={() => setCartOpen(true)}
         aria-label={`Shopping cart with ${cartCount} items`}
         aria-expanded={cartOpen}
       >
@@ -30,12 +42,13 @@ function CartWidget({
           {cartCount > 99 ? "99+" : cartCount}
         </span>
       </button>
+      )}
 
       {cartOpen && (
   <>
     <button
       className="cart-backdrop"
-      onClick={() => setCartOpen(false)}
+      onClick={closeCart}
       aria-label="Close cart"
     />
 
@@ -45,13 +58,25 @@ function CartWidget({
         <h2>Your Cart ({cartCount})</h2>
 
         <button
-          onClick={() => setCartOpen(false)}
+          onClick={closeCart}
           className="cart-close-button"
+          aria-label="Close cart panel"
         >
           <X size={23} />
         </button>
       </div>
 
+      {showCheckout ? (
+        <Checkout
+          cartItems={cartItems}
+          cartSubtotal={cartSubtotal}
+          onBack={() => setCheckingOut(false)}
+          onClear={() => {
+            clearCart();
+            closeCart();
+          }}
+        />
+      ) : (
       <div className="cart-items-container">
         {cartItems.length > 0 ? (
           cartItems.map((item) => (
@@ -96,6 +121,7 @@ function CartWidget({
               <button
                 onClick={() => removeFromCart(item.id)}
                 className="remove-cart-item"
+                aria-label={`Remove ${item.name}`}
               >
                 <Trash2 size={17} />
               </button>
@@ -109,8 +135,9 @@ function CartWidget({
           </div>
         )}
       </div>
+      )}
 
-      {cartItems.length > 0 && (
+      {cartItems.length > 0 && !showCheckout && (
         <div className="cart-drawer-footer">
           <div className="cart-subtotal">
             <span>Subtotal</span>
@@ -118,6 +145,13 @@ function CartWidget({
               KSh {cartSubtotal.toLocaleString("en-KE")}
             </strong>
           </div>
+
+          <button
+            className="cart-checkout-button"
+            onClick={() => setCheckingOut(true)}
+          >
+            Place Order
+          </button>
         </div>
       )}
 

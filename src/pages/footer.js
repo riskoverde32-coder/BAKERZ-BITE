@@ -10,8 +10,22 @@ import {
 import {useState} from "react";
 import "../App.css";
 import Gelocation from "../gelocation";
+import { openEmail } from "../email";
+import { siteInfo } from "../siteInfo";
 
 function Footer({ setActivePage }) {
+  const [subscribed, setSubscribed] = useState(false);
+
+  function handleSubscribe(e) {
+    e.preventDefault();
+    const email = new FormData(e.currentTarget).get("email");
+
+    openEmail("Newsletter sign-up", [
+      `Please add ${email} to the Bakerz Bite newsletter.`,
+    ]);
+
+    setSubscribed(true);
+  }
 
   return (
     <footer className="footer">
@@ -28,13 +42,17 @@ function Footer({ setActivePage }) {
           </p>
 
           <div className="footer-socials">
-            <a href="#instagram" aria-label="Instagram">
-              <FaInstagram size={19} />
-            </a>
+            {siteInfo.instagram && (
+              <a href={siteInfo.instagram} aria-label="Instagram">
+                <FaInstagram size={19} />
+              </a>
+            )}
 
-            <a href="#facebook" aria-label="Facebook">
-              <FaFacebookF size={19} />
-            </a>
+            {siteInfo.facebook && (
+              <a href={siteInfo.facebook} aria-label="Facebook">
+                <FaFacebookF size={19} />
+              </a>
+            )}
           </div>
         </div>
 
@@ -53,7 +71,7 @@ function Footer({ setActivePage }) {
 
           <p>
             <MapPin size={17} />
-            Your local bakery
+            {siteInfo.location}
           </p>
 
           <p>
@@ -76,10 +94,12 @@ function Footer({ setActivePage }) {
 
           <form
             className="newsletter-form"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={handleSubscribe}
           >
             <input
               type="email"
+              name="email"
+              aria-label="Email address"
               placeholder="Your email address"
               required
             />
@@ -88,6 +108,12 @@ function Footer({ setActivePage }) {
               <ArrowRight size={21} />
             </button>
           </form>
+
+          {subscribed && (
+            <p role="status">
+              Your email app should now be open. Send that email to sign up.
+            </p>
+          )}
         </div>
 
       </div>

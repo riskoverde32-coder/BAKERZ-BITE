@@ -7,6 +7,8 @@ import {
   Clock,
   Send,
 } from "lucide-react";
+import { openEmail } from "../email";
+import { siteInfo } from "../siteInfo";
 
 
 function Contact() {
@@ -14,6 +16,15 @@ function Contact() {
 
   function handleSubmit(e) {
     e.preventDefault();
+    const form = new FormData(e.currentTarget);
+
+    openEmail(form.get("subject"), [
+      form.get("message"),
+      "",
+      `From: ${form.get("name")}`,
+      `Email: ${form.get("email")}`,
+    ]);
+
     setSubmitted(true);
   }
 
@@ -48,7 +59,7 @@ function Contact() {
             </div>
             <div>
               <h3>Our Location</h3>
-              <p>Nairobi</p>
+              <p>{siteInfo.location}</p>
             </div>
           </div>
 
@@ -58,7 +69,7 @@ function Contact() {
             </div>
             <div>
               <h3>Phone Number</h3>
-              <p>+254-4567890</p>
+              <p>{siteInfo.phone}</p>
             </div>
           </div>
 
@@ -68,7 +79,7 @@ function Contact() {
             </div>
             <div>
               <h3>Email Address</h3>
-              <p>BakerzBites@gmail.com</p>
+              <p>{siteInfo.email}</p>
             </div>
           </div>
 
@@ -96,6 +107,7 @@ function Contact() {
               <label htmlFor="contact-name">Your Name</label>
               <input
                 id="contact-name"
+                name="name"
                 type="text"
                 placeholder="Enter your name"
                 required
@@ -106,6 +118,7 @@ function Contact() {
               <label htmlFor="contact-email">Email Address</label>
               <input
                 id="contact-email"
+                name="email"
                 type="email"
                 placeholder="Enter your email"
                 required
@@ -116,6 +129,7 @@ function Contact() {
               <label htmlFor="contact-subject">Subject</label>
               <input
                 id="contact-subject"
+                name="subject"
                 type="text"
                 placeholder="What is your message about?"
                 required
@@ -126,7 +140,9 @@ function Contact() {
               <label htmlFor="contact-message">Your Message</label>
               <textarea
                 id="contact-message"
+                name="message"
                 rows="5"
+                maxLength="1000"
                 placeholder="Write your message here..."
                 required
               />
@@ -138,9 +154,9 @@ function Contact() {
 
             {submitted && (
               <p className="form-notice" role="status">
-                Your form has been submitted locally.
-                Connect a backend or email service to
-                receive messages.
+                Your email app should now be open with your
+                message. Please send it from there. If nothing
+                opened, email us at {siteInfo.email}.
               </p>
             )}
 

@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Search, X, Star,Plus } from "lucide-react";
 import "../App.css"
-const products = [
+export const products = [
   {
     id: 1,
     name: "Chocolate Fudge Cake",
@@ -25,12 +25,12 @@ const products = [
   },
   {
     id: 3,
-    name: "birthday Cake",
+    name: "Birthday Cake",
     category: "Cakes",
     price: 950,
     image: "/images/birth.png",
-    description: "A soft red velvet cake finished with creamy frosting.",
-    ingredients: "Flour, cocoa, sugar, eggs, butter and cream cheese.",
+    description: "A celebration cake made for your special day.",
+    ingredients: "Contact us for ingredients and allergen information.",
     details: "A beautiful treat for birthdays.",
   },
 
@@ -139,7 +139,7 @@ const products = [
     id: 14,
     name: "Bakerz Bite Mug",
     category: "Merchandise",
-    oldPice: 800,
+    oldPrice: 800,
     price: 650,
     image: "/images/mug.png",
     description: "A branded mug for enjoying your favourite drinks.",
@@ -189,8 +189,11 @@ const categories = [
   "Merchandise",
 ];
 
-function MenuPage({onAddToCart}) {
-  const [activeCategory, setActiveCategory] = useState("All");
+function MenuPage({ onAddToCart, initialCategory = "" }) {
+  const [activeCategory, setActiveCategory] = useState(
+    () =>
+      categories.find((name) => name.toLowerCase() === initialCategory) || "All"
+  );
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedProduct, setSelectedProduct] = useState(null);
 
@@ -383,7 +386,9 @@ function MenuPage({onAddToCart}) {
                       <strong>
                         KSh {product.price.toLocaleString("en-KE")}
                       </strong>
-                      <del>{product.oldPice}</del>
+                      {product.oldPrice && (
+                        <del>KSh {product.oldPrice.toLocaleString("en-KE")}</del>
+                      )}
                       <span>View Details</span>
                     </div>
                   </div>
