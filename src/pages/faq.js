@@ -16,7 +16,7 @@ const faqs = [
     category: "Ordering",
     question: "How can I place an order?",
     answer:
-      "Browse our Menu, choose your favourite products and add them to your cart. You can review your selections in the cart. To confirm an order, contact us through our Contact page until online checkout is available.",
+      "Browse our Menu, choose your favourite products and add them to your cart. Open the cart to review your selections, then choose Place Order to prepare an order email. Once you send it, we will reply to confirm your order.",
   },
   {
     id: 2,

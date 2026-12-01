@@ -7,6 +7,7 @@ function Sitemap({ setActivePage }) {
     { name: "Offers", description: "Discover our special offers" },
     { name: "About", description: "Get to know our bakery" },
     { name: "Contact", description: "Get in touch with us" },
+    { name: "FAQ", description: "Find answers to common questions" },
   ];
 
   return (

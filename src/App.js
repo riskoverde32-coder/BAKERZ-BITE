@@ -4,20 +4,17 @@ import {
   Menu, 
   X,
   Eye,
-  ShoppingCart,
-  Plus,
-  Minus,
-  Trash2,
 } from "lucide-react";
 import About from "./pages/about";
 import Footer from "./pages/footer";
 import Contact from "./pages/contact";
 import Gallery from "./pages/gallery";
-import biker from "./Assets/baker.png";
-import MenuPage from "./pages/menu";
+import MenuPage, { products } from "./pages/menu";
 import FAQ from "./pages/faq";
 import Sitemap from "./pages/sitemap";
 import CartWidget from "./component/cartwidget";
+import { useRoute } from "./routes";
+import { loadCart, saveCart } from "./cartStorage";
 const navLinks = [
   { name: "Home" },
   { name: "Menu" },
@@ -81,7 +78,7 @@ function Header({ activePage, setActivePage }) {
     <div className="logo"> Where Smiles are served daily </div>
     <header className="App-header">
       
-      <h1 className="icon"><img src={biker} alt="Bakerz Bites" sizes="20px" onClick={() => setActivePage("Home")}/></h1>
+      <h1 className="icon"><img src={`${process.env.PUBLIC_URL}/logo192.png`} alt="Bakerz Bites" onClick={() => setActivePage("Home")}/></h1>
       <div className="visitor-counter">
         <Eye size={18} />
 
@@ -104,18 +101,7 @@ function Header({ activePage, setActivePage }) {
               <button
                 className={activePage === link.name ? "active" : ""}
                 onClick={() => {
-                    if (link.name === "Offers") {
-                      setActivePage("Home");
-
-                      setTimeout(() => {
-                        document.getElementById("offers")?.scrollIntoView({
-                          behavior: "smooth",
-                        });
-                      }, 100);
-                    } else {
-                      setActivePage(link.name);
-                    }
-
+                    setActivePage(link.name);
                     setMenuOpen(false);
                   }}
               >
@@ -158,7 +144,15 @@ function Home({setActivePage}) {
             <div
               className="category-card"
               key={category.name}
-              onClick={() => setActivePage("Menu") }
+              role="button"
+              tabIndex={0}
+              onClick={() => setActivePage("Menu", category.name)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setActivePage("Menu", category.name);
+                }
+              }}
             >
               <img
                 src={`${process.env.PUBLIC_URL}${category.image}`}
@@ -214,9 +208,12 @@ function Home({setActivePage}) {
 }
 
 function App() {
-  const [activePage, setActivePage] =useState("Home");
+  const [route, setActivePage] = useRoute();
+  const activePage = route.page;
 
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(() => loadCart(products));
+
+  useEffect(() => saveCart(cartItems), [cartItems]);
 
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -271,7 +268,7 @@ const cartSubtotal = cartItems.reduce(
   
   let pageContent;
 
-  if (activePage === "Home") {
+  if (activePage === "Home" || activePage === "Offers") {
     pageContent = <Home setActivePage={setActivePage} />;
   } else if (activePage === "About") {
     pageContent = <About setActivePage={setActivePage} />;
@@ -280,7 +277,7 @@ const cartSubtotal = cartItems.reduce(
   } else if (activePage === "Gallery"){
     pageContent = <Gallery />
   } else if (activePage==="Menu"){
-    pageContent= <MenuPage onAddToCart={addToCart}/>
+    pageContent= <MenuPage key={route.category} initialCategory={route.category} onAddToCart={addToCart}/>
   }else if (activePage==="FAQ"){
     pageContent= <FAQ  setActivePage={setActivePage}/>
   } else if (activePage==="SiteMap"){
@@ -303,6 +300,7 @@ const cartSubtotal = cartItems.reduce(
         setCartOpen={setCartOpen}
         updateCartQuantity={updateCartQuantity}
         removeFromCart={removeFromCart}
+        clearCart={() => setCartItems([])}
       />
     </div>
   );

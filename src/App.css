@@ -67,7 +67,7 @@
   gap: 40px;
   max-width: 100%;
   margin: 0 ;
-  background-image: url("./Assets/bake.png");
+  background-image: url("./Assets/bake.jpg");
 
   background-color: #E6DED4;
   background-size: cover;
@@ -1107,4 +1107,19 @@
     padding: 16px;
   }
 
+}
+
+@media (max-width: 1100px) {
+  .home-content {
+    margin: 20px;
+    padding: 24px 24px 24px 0;
+    border-radius: 18px;
+    background-color: rgba(255, 241, 221, 0.88);
+  }
+}
+
+@media (max-width: 850px) {
+  .home-content {
+    margin: 0;
+  }
 }

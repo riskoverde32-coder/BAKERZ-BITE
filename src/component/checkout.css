@@ -1,0 +1,51 @@
+.cart-checkout-button {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 25px;
+  background-color: #2B1913;
+  color: #FFF1DD;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.cart-checkout-button:hover {
+  background-color: #F4A340;
+  color: #2B1913;
+}
+
+.checkout-form {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  text-align: left;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.checkout-form p {
+  color: #6B5145;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.checkout-form .form-group {
+  margin-bottom: 14px;
+}
+
+.checkout-form .form-notice {
+  margin-top: 14px;
+}
+
+.checkout-secondary {
+  margin-top: 12px;
+  margin-right: 14px;
+  border: none;
+  background: transparent;
+  color: #6B5145;
+  text-decoration: underline;
+  font-size: 14px;
+  cursor: pointer;
+}
